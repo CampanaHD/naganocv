@@ -253,6 +253,7 @@
                         <option value="Convites">Convites</option>
                         <option value="Faca">Faca</option>
                         <option value="Geladeira">Geladeira</option>
+                        <option value="Hot Stamping">Hot Stamping</option>
                         <option value="Angulo">Angulo</option>
                         <option value="Pena">Pena</option>      
                         <option value="Faixas">Faixas</option>
@@ -301,6 +302,8 @@
                         <option value="Vitrine">Vitrine</option>
                         <option value="Vetorização">Vetorização</option>
                         <option value="Vela">Vela</option>
+                        <option value="Verniz Localizado">Verniz Localizado</option>
+                        <option value="Verniz Total">Verniz Total</option>
                         <option value="Vidro">Vidro</option>
                         <option value="Vinco">Vinco</option>
                         <option value="Vinil">Vinil</option>
@@ -695,7 +698,7 @@ const itemsData = {
         acabamento: ["Escolha uma opção", "4 Cantos Arredondados"],
     },
     cartoesdevisita: {
-        modelo: ["Escolha uma opção", "Linha Promocional", "Linha Premium", "Linha Standard"],
+        modelo: ["Escolha uma opção", "Verniz Total", "Verniz Localizado", "Hot Stamping"],
         material: ["Escolha uma opção", "Couchê Brilho 300g", "Couchê Fosco 300g"],
         quantidade: ["Escolha uma opção", "100", "250", "500", "1000", "2500", "5000"], 
         medida: ["Escolha uma opção", "48x88mm"],
@@ -2029,7 +2032,7 @@ function atualizarDroplist() {
 
     // Condições específicas para títulos e materiais
     if (titulo === "Cartões de Visita") {
-    if (modelo === "Linha Promocional") {
+    if (modelo === "Verniz Total") {
         ajustarOpcoes(materialSelect, ["Couchê Brilho 300g", "Escolha uma opção"], "Escolha uma opção"); // Somente Couchê Brilho 300g
         ajustarOpcoes(quantidadeSelect, ["500", "1000", "5000", "Escolha uma opção"], "Escolha uma opção");
         ajustarOpcoes(enobrecimentoSelect, ["Verniz Total Frente", "Escolha uma opção"], "Escolha uma opção");
@@ -2042,16 +2045,16 @@ function atualizarDroplist() {
         //     ajustarOpcoes(enobrecimentoSelect, ["Verniz Total Frente"], "Verniz Total Frente"); 
         //     ajustarOpcoes(acabamentoSelect, ["Refile"], "Refile"); 
         // } 
-    } else if (modelo === "Linha Standard") {
+    } else if (modelo === "Verniz Localizado") {
         ajustarOpcoes(materialSelect, ["Couchê Fosco 300g", "Escolha uma opção"], "Couchê Fosco 300g"); // Apenas Couchê Fosco 300g
-        ajustarOpcoes(quantidadeSelect, ["100", "500", "1000", "5000", "Escolha uma opção"], "Escolha uma opção");
+        ajustarOpcoes(quantidadeSelect, ["100", "500", "1000", "Escolha uma opção"], "Escolha uma opção");
         ajustarOpcoes(coresSelect, ["4x4 (Colorido Frente e Verso)", "Escolha uma opção"], "Escolha uma opção"); // Apenas 4x4
         ajustarOpcoes(enobrecimentoSelect, ["Laminação Fosca e Verniz Localizado", "Escolha uma opção"], "Escolha uma opção"); // Apenas Verniz Localizado
         ajustarOpcoes(acabamentoSelect, ["Refile", "2 Cantos Arredondados", "4 Cantos Arredondados", "Escolha uma opção"], "Escolha uma opção"); // Todas as opções liberadas
     }
-    else if (modelo === "Linha Premium") {
+    else if (modelo === "Hot Stamping") {
         ajustarOpcoes(materialSelect, ["Couchê Fosco 300g", "Escolha uma opção"], "Escolha uma opção"); // Apenas Couchê Fosco 300g
-        ajustarOpcoes(quantidadeSelect, ["100", "250", "500", "1000", "Escolha uma opção"], "Escolha uma opção");
+        ajustarOpcoes(quantidadeSelect, ["100", "500", "1000", "Escolha uma opção"], "Escolha uma opção");
         ajustarOpcoes(coresSelect, ["4x4 (Colorido Frente e Verso)", "Escolha uma opção"], "Escolha uma opção"); // Apenas 4x4
         ajustarOpcoes(enobrecimentoSelect, ["Laminação Soft Touch e Hot Stamping Dourado Frente", "Laminação Soft Touch e Hot Stamping Prata Frente", "Escolha uma opção"], "Escolha uma opção"); // Apenas Verniz Localizado
         ajustarOpcoes(acabamentoSelect, ["Refile", "2 Cantos Arredondados", "4 Cantos Arredondados", "Escolha uma opção"], "Escolha uma opção"); // Todas as opções liberadas
@@ -2287,10 +2290,26 @@ else if (titulo === "Envelopes") {
     else if (titulo === "Panfletos, Flyers e Folders") {
         if (modelo === "Panfletos") {
             
-            ajustarOpcoes(materialSelect, ["Couchê 90g", "Escolha uma opção"], "Escolha uma opção");
-            ajustarOpcoes(quantidadeSelect, ["1000", "2500", "5000", "10000", "Escolha uma opção"], "Escolha uma opção");
-            ajustarOpcoes(acabamentoSelect, ["Refile", "Escolha uma opção"], "Escolha uma opção");
+            ajustarOpcoes(materialSelect, ["Couchê 90g", "Couchê 115g", "Couchê 150g", "Escolha uma opção"], "Escolha uma opção");
+            // ajustarOpcoes(quantidadeSelect, ["1000", "2500", "5000", "10000", "Escolha uma opção"], "Escolha uma opção");
+            // ajustarOpcoes(acabamentoSelect, ["Refile", "Escolha uma opção"], "Escolha uma opção");
+                if (material === "Couchê 90g") {
+                    
+                    ajustarOpcoes(quantidadeSelect, ["1000", "2500", "5000", "Escolha uma opção"], "Escolha uma opção");
+                    ajustarOpcoes(acabamentoSelect, ["Refile", "Escolha uma opção"], "Escolha uma opção");
+                }
+                else if (material === "Couchê 115g") {
+                    
+                ajustarOpcoes(quantidadeSelect, ["100", "250", "500", "Escolha uma opção"], "Escolha uma opção");
+                ajustarOpcoes(acabamentoSelect, ["Refile", "Escolha uma opção"], "Escolha uma opção");
+            }
+                else if (material === "Couchê 150g") {
+                    
+                ajustarOpcoes(quantidadeSelect, ["100", "500", "1000", "Escolha uma opção"], "Escolha uma opção");
+                ajustarOpcoes(acabamentoSelect, ["Refile", "Escolha uma opção"], "Escolha uma opção");
+            }
     }
+            
         else if (modelo === "Folhetos") {
             
             ajustarOpcoes(materialSelect, ["Sulfite 90g", "Monolucido 120g", "Escolha uma opção"], "Escolha uma opção");
@@ -2310,11 +2329,20 @@ else if (titulo === "Envelopes") {
             ajustarOpcoes(coresSelect, ["4x4 (Colorido Frente e Verso)", "Escolha uma opção"], "Escolha uma opção");
             ajustarOpcoes(acabamentoSelect, ["1 Dobra", "2 Dobras", "Escolha uma opção"], "Escolha uma opção");
 
-            if(material === "Couchê 90g"){
-                ajustarOpcoes(quantidadeSelect, ["500", "1000", "2500", "5000", "Escolha uma opção"], "Escolha uma opção");
+            if (material === "Couchê 90g") {
+                    
+                    ajustarOpcoes(quantidadeSelect, ["1000", "2500", "5000", "Escolha uma opção"], "Escolha uma opção");
+                    
+                }
+                else if (material === "Couchê 115g") {
+                    
+                ajustarOpcoes(quantidadeSelect, ["100", "250", "500", "Escolha uma opção"], "Escolha uma opção");
+                
             }
-            else{
-                ajustarOpcoes(quantidadeSelect, ["25", "50", "100", "250", "Escolha uma opção"], "Escolha uma opção");
+                else if (material === "Couchê 150g") {
+                    
+                ajustarOpcoes(quantidadeSelect, ["100", "500", "1000", "Escolha uma opção"], "Escolha uma opção");
+                
             }
     }
        
