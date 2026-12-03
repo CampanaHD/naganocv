@@ -303,7 +303,7 @@
                         <option value="Vetorização">Vetorização</option>
                         <option value="Vela">Vela</option>
                         <option value="Verniz Localizado">Verniz Localizado</option>
-                        <option value="Verniz Total">Verniz Total</option>
+                        <option value="Verniz Total Frente">Verniz Total Frente</option>
                         <option value="Vidro">Vidro</option>
                         <option value="Vinco">Vinco</option>
                         <option value="Vinil">Vinil</option>
@@ -469,15 +469,24 @@
                         <option value="600x300mm">600x300mm</option>
                         <option value="600x500mm">600x500mm</option>
                         <option value="600x600mm">600x600mm</option>
+                        <option value="600x800mm">600x800mm</option>
                         <option value="600x900mm">600x900mm</option>
                         <option value="650x1900mm">650x1900mm</option>
                         <option value="650x2500mm">650x2500mm</option>
                         <option value="650x3000mm">650x3000mm</option>
                         <option value="700x500mm">700x500mm</option>
+                        <option value="700x1000mm">700x1000mm</option>
                         <option value="700x1200mm">700x1200mm</option>
                         <option value="800x1000mm">800x1000mm</option>
+                        <option value="800x1200mm">800x1200mm</option>
                         <option value="900x1200mm">900x1200mm</option>
                         <option value="900x1600mm">900x1600mm</option>
+                        <option value="1500x700mm">1500x700mm</option>
+                        <option value="2000x700mm">2000x700mm</option>
+                        <option value="2500x700mm">2500x700mm</option>
+                        <option value="3000x700mm">3000x700mm</option>
+                        <option value="3000x1000mm">3000x1000mm</option>
+                        <option value="4000x1000mm">4000x1000mm</option>
                         <option value="A1 (594x841mm)">A1 (594x841mm)</option>
                         <option value="A2 (420x594mm)">A2 (420x594mm)</option>
                         <option value="135x405mm (Carro)">135x405mm (Carro)</option>
@@ -665,7 +674,7 @@ const itemsData = {
         modelo: ["Escolha uma opção", "Banners", "Faixas", "Lonas"],
         material: ["Escolha uma opção", "Lona Brilho 440g", "Lona Fosca 280g"],
         quantidade: ["Escolha uma opção", "1", "3", "5", "10"], 
-        medida: ["Escolha uma opção", "600x900mm", "700x1200mm", "800x1000mm", "900x1200mm", "900x1600mm"],
+        medida: ["Escolha uma opção", "600x800mm", "600x900mm", "700x1000mm", "700x1200mm", "800x1000mm", "800x1200mm", "900x1200mm", "900x1600mm", "600x800mm", "600x900mm", "1500x700mm", "2000x700mm", "2500x700mm", "3000x700mm", "3000x1000mm", "4000x1000mm", "Medida Personalizada"],
         cores: ["Escolha uma opção", "4x0 (Colorido Frente)"],
         enobrecimento: ["Escolha uma opção", "Sem Enobrecimento"],
         acabamento: ["Escolha uma opção", "Bastão e Cordão", "Bastão e Ilhós", "Reforço e Ilhós", "Sem Acabamento"],
@@ -698,7 +707,7 @@ const itemsData = {
         acabamento: ["Escolha uma opção", "4 Cantos Arredondados"],
     },
     cartoesdevisita: {
-        modelo: ["Escolha uma opção", "Verniz Total", "Verniz Localizado", "Hot Stamping"],
+        modelo: ["Escolha uma opção", "Verniz Total Frente", "Verniz Localizado", "Hot Stamping"],
         material: ["Escolha uma opção", "Couchê Brilho 300g", "Couchê Fosco 300g"],
         quantidade: ["Escolha uma opção", "100", "250", "500", "1000", "2500", "5000"], 
         medida: ["Escolha uma opção", "48x88mm"],
@@ -2032,7 +2041,7 @@ function atualizarDroplist() {
 
     // Condições específicas para títulos e materiais
     if (titulo === "Cartões de Visita") {
-    if (modelo === "Verniz Total") {
+    if (modelo === "Verniz Total Frente") {
         ajustarOpcoes(materialSelect, ["Couchê Brilho 300g", "Escolha uma opção"], "Escolha uma opção"); // Somente Couchê Brilho 300g
         ajustarOpcoes(quantidadeSelect, ["500", "1000", "5000", "Escolha uma opção"], "Escolha uma opção");
         ajustarOpcoes(enobrecimentoSelect, ["Verniz Total Frente", "Escolha uma opção"], "Escolha uma opção");
@@ -2061,17 +2070,36 @@ function atualizarDroplist() {
     }
 }
 else if (titulo === "Banners, Faixas e Lonas") {
+    // if (modelo === "Banners") {
+    //     ajustarOpcoes(materialSelect, ["Lona Brilho 440g", "Lona Fosca 280g", "Escolha uma opção"], "Escolha uma opção");  
+    //     ajustarOpcoes(acabamentoSelect, ["Bastão e Cordão", "Escolha uma opção"], "Escolha uma opção");   
+    // }
     if (modelo === "Banners") {
-        ajustarOpcoes(materialSelect, ["Lona Brilho 440g", "Lona Fosca 280g", "Escolha uma opção"], "Escolha uma opção");  
+        ajustarOpcoes(materialSelect, ["Lona Brilho 440g", "Escolha uma opção"], "Escolha uma opção"); 
+        ajustarOpcoes(quantidadeSelect, ["1", "Escolha uma opção"], "Escolha uma opção"); 
+        ajustarOpcoes(medidaSelect, ["600x800mm", "700x1000mm", "700x1200mm", "800x1200mm", "900x1200mm", "Medida Personalizada", "Escolha uma opção"], "Escolha uma opção");  
         ajustarOpcoes(acabamentoSelect, ["Bastão e Cordão", "Escolha uma opção"], "Escolha uma opção");   
     }
+
+    // else if (modelo === "Faixas") {
+    //     ajustarOpcoes(materialSelect, ["Lona Brilho 440g", "Lona Fosca 280g", "Escolha uma opção"], "Escolha uma opção");  
+    //     ajustarOpcoes(acabamentoSelect, ["Bastão e Ilhós", "Reforço e Ilhós", "Escolha uma opção"], "Escolha uma opção");   
+    // }
     else if (modelo === "Faixas") {
-        ajustarOpcoes(materialSelect, ["Lona Brilho 440g", "Lona Fosca 280g", "Escolha uma opção"], "Escolha uma opção");  
+        ajustarOpcoes(materialSelect, ["Lona Brilho 440g", "Escolha uma opção"], "Escolha uma opção");  
+        ajustarOpcoes(quantidadeSelect, ["1", "Escolha uma opção"], "Escolha uma opção"); 
+        ajustarOpcoes(medidaSelect, ["1500x700mm", "2000x700mm", "2500x700mm", "3000x700mm", "3000x1000mm", "4000x1000mm", "Medida Personalizada", "Escolha uma opção"], "Escolha uma opção");  
         ajustarOpcoes(acabamentoSelect, ["Bastão e Ilhós", "Reforço e Ilhós", "Escolha uma opção"], "Escolha uma opção");   
     }
+    // else if (modelo === "Lonas") {
+    //     ajustarOpcoes(materialSelect, ["Lona Brilho 440g", "Lona Fosca 280g", "Escolha uma opção"], "Escolha uma opção");  
+    //     ajustarOpcoes(acabamentoSelect, ["Sem Acabamento", "Escolha uma opção"], "Escolha uma opção");   
+    // }
     else if (modelo === "Lonas") {
-        ajustarOpcoes(materialSelect, ["Lona Brilho 440g", "Lona Fosca 280g", "Escolha uma opção"], "Escolha uma opção");  
-        ajustarOpcoes(acabamentoSelect, ["Sem Acabamento", "Escolha uma opção"], "Escolha uma opção");   
+        ajustarOpcoes(materialSelect, ["Lona Brilho 440g", "Escolha uma opção"], "Escolha uma opção");  
+        ajustarOpcoes(quantidadeSelect, ["1", "Escolha uma opção"], "Escolha uma opção"); 
+        ajustarOpcoes(medidaSelect, ["1500x700mm", "2000x700mm", "2500x700mm", "3000x700mm", "3000x1000mm", "4000x1000mm", "Medida Personalizada", "Escolha uma opção"], "Escolha uma opção");  
+        ajustarOpcoes(acabamentoSelect, ["Bastão e Ilhós", "Reforço e Ilhós", "Escolha uma opção"], "Escolha uma opção");      
     }
 }
 else if (titulo === "Calendários") {
